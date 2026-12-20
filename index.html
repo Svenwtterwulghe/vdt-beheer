@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VDT Beheer</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="VDT Beheer">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#0a3d62">
+<meta name="robots" content="noindex, nofollow">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  html,body{margin:0;height:100%;background:#0a3d62}
+  body{padding-top:env(safe-area-inset-top);box-sizing:border-box}
+  iframe{display:block;border:0;width:100%;height:100%;background:#f3f8fc}
+  #tip{position:fixed;inset:auto 12px calc(14px + env(safe-area-inset-bottom)) 12px;background:#fff;color:#132a3a;border-radius:14px;padding:12px 14px;
+       font:15px/1.4 -apple-system,Helvetica,Arial,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.25);display:none}
+  #tip b{color:#0a3d62} #tip button{float:right;border:0;background:none;font-size:20px;line-height:1;color:#5f7584}
+</style>
+</head>
+<body>
+<iframe src="https://script.google.com/macros/s/AKfycbxyABAfb7CBNhNFdM_JVPiZ6x22ma40z8eCavSmssBkJmIjGn7tNfiadsJu8lrPEAROTw/exec?page=beheer" title="Vila De Tossa beheer" allow="clipboard-write"></iframe>
+<div id="tip"><button type="button" aria-label="Sluiten">×</button><b>Zet dit op je beginscherm:</b> tik onderaan op het deel-icoon <span aria-hidden="true">⬆︎</span> en kies <b>"Zet op beginscherm"</b>.</div>
+<script>
+  // Tip enkel tonen in Safari op iPhone, niet als de app al vanaf het beginscherm geopend is.
+  var standalone = window.navigator.standalone || window.matchMedia('(display-mode: standalone)').matches;
+  if (!standalone && /iPhone|iPad/.test(navigator.userAgent) && !localStorage.getItem('vdtTipWeg')) document.getElementById('tip').style.display = 'block';
+  document.querySelector('#tip button').addEventListener('click', function () { document.getElementById('tip').style.display = 'none'; localStorage.setItem('vdtTipWeg', '1'); });
+</script>
+</body>
+</html>
